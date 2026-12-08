@@ -68,7 +68,6 @@ export default function StorySection({ dict }: { dict: any }) {
 
   return (
     <section id="story" className={`relative overflow-hidden bg-transparent py-16 font-sans sm:py-20 md:py-32 ${selectedFounder ? 'z-[10000]' : 'z-10'}`}>
-      <div className="pointer-events-none absolute inset-0 bg-forest-950/10 backdrop-blur-[1px]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
         {/* Section Header */}
@@ -80,9 +79,7 @@ export default function StorySection({ dict }: { dict: any }) {
             <TextReveal delay={0.1}>{dict.title}</TextReveal>
           </h2>
           <motion.div
-            initial={{ width: 0, opacity: 0 }}
-            whileInView={{ width: 120, opacity: 1 }}
-            transition={{ duration: 1.2, delay: 0.4, ease: 'easeOut' }}
+            style={{ width: 120 }}
             className="mx-auto mt-6 flex items-center gap-3 sm:mt-8"
           >
             <div className="h-px w-full bg-gradient-to-r from-transparent via-gold-400/50 to-transparent" />
@@ -94,10 +91,6 @@ export default function StorySection({ dict }: { dict: any }) {
         {/* Founding Statement / Mission Preface */}
         <div className="mb-12 flex justify-center sm:mb-16">
            <motion.div
-             initial={{ opacity: 0, y: 20 }}
-             whileInView={{ opacity: 1, y: 0 }}
-             viewport={{ once: true }}
-             transition={{ duration: 1 }}
              className="relative max-w-4xl overflow-hidden rounded-[1.8rem] border border-white/5 bg-forest-900/10 p-6 text-center sm:p-12 md:rounded-[2.5rem]"
            >
               <div className="absolute left-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-gold-400/20 to-transparent" />
@@ -121,7 +114,7 @@ export default function StorySection({ dict }: { dict: any }) {
                   <p className="text-[9px] font-black uppercase tracking-[0.26em] text-gold-400/60 transition-colors sm:text-[10px] sm:tracking-[0.4em]">{dict.teamSpecialists}</p>
               </div>
               <div className="flex items-center gap-2">
-                 <div className="h-1 w-1 animate-pulse rounded-full bg-gold-400" />
+                 <div className="h-1 w-1 rounded-full bg-gold-400" />
                  <p className="text-[9px] font-medium uppercase tracking-[0.2em] text-gray-500">{dict.openProfile}</p>
               </div>
            </div>
@@ -131,10 +124,6 @@ export default function StorySection({ dict }: { dict: any }) {
                 <motion.button
                   key={founder.name}
                   type="button"
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.15, duration: 0.8 }}
                   whileHover={{ y: -8, transition: { duration: 0.4, ease: "easeOut" } }}
                   onClick={() => setSelectedFounder(founder)}
                   className="group relative overflow-hidden rounded-[2rem] border border-white/8 bg-forest-900/20 p-6 text-left shadow-premium transition-all duration-500 hover:border-gold-500/40 hover:bg-forest-900/40 has-beam sm:rounded-[2.2rem] sm:p-8"
@@ -156,12 +145,12 @@ export default function StorySection({ dict }: { dict: any }) {
                             className="object-cover"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                          <div className="absolute -right-1.5 -top-1.5 h-3 w-3 rounded-full bg-gold-400/60 animate-pulse" />
+                          <div className="absolute -right-1.5 -top-1.5 h-3 w-3 rounded-full bg-gold-400/60 " />
                        </div>
                      ) : (
                        <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-gold-400/20 bg-gold-400/5 font-display text-2xl font-bold uppercase tracking-widest text-gold-300 shadow-glow transition-all group-hover:border-gold-400/50 group-hover:bg-gold-400/15">
                           {founder.initials}
-                          <div className="absolute -right-1.5 -top-1.5 h-3 w-3 rounded-full bg-gold-400/60 animate-pulse" />
+                          <div className="absolute -right-1.5 -top-1.5 h-3 w-3 rounded-full bg-gold-400/60 " />
                        </div>
                      )}
                      <div className="flex flex-col items-end gap-1">
@@ -221,10 +210,6 @@ export default function StorySection({ dict }: { dict: any }) {
             return (
               <motion.div
                 key={value.label}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.8 }}
                 className="group flex items-start gap-4 rounded-[1.6rem] border border-white/5 bg-forest-900/10 p-5 shadow-premium transition-all hover:bg-gold-500/5 hover:border-gold-500/20 sm:items-center sm:gap-6 sm:p-6 sm:rounded-[1.8rem]"
               >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gold-400/5 text-gold-400 transition-transform group-hover:scale-110">

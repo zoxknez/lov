@@ -93,9 +93,6 @@ export default function ContactSection({ dict, lang, preview }: { dict: any; lan
 
   return (
     <section id="contact" className="relative overflow-hidden bg-transparent py-16 font-sans sm:py-20 md:py-32">
-      <div className="pointer-events-none absolute inset-0 bg-forest-950/10 backdrop-blur-[1px]" />
-      <div className="pointer-events-none absolute -left-[10%] bottom-[10%] h-[600px] w-[600px] rounded-full bg-gold-500/[0.02] blur-[160px]" />
-      <div className="pointer-events-none absolute -right-[10%] top-[10%] h-[600px] w-[600px] rounded-full bg-gold-400/[0.02] blur-[160px]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mb-12 text-center sm:mb-16">
@@ -106,9 +103,7 @@ export default function ContactSection({ dict, lang, preview }: { dict: any; lan
             <TextReveal delay={0.1}>{dict.title}</TextReveal>
           </h2>
           <motion.div
-            initial={{ width: 0, opacity: 0 }}
-            whileInView={{ width: 120, opacity: 1 }}
-            transition={{ duration: 1.2, delay: 0.4 }}
+            style={{ width: 120 }}
             className="mx-auto mt-6 flex items-center gap-3"
           >
             <div className="h-px w-full bg-gradient-to-r from-transparent via-gold-400/50 to-transparent" />
@@ -123,10 +118,6 @@ export default function ContactSection({ dict, lang, preview }: { dict: any; lan
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Form Section */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
             className="h-full lg:col-span-8"
           >
             <div className="relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(135deg,rgba(15,22,21,0.6),rgba(9,14,13,0.8))] p-6 shadow-premium md:rounded-[3rem] sm:p-8 lg:p-14">
@@ -135,7 +126,7 @@ export default function ContactSection({ dict, lang, preview }: { dict: any; lan
               <div className="mb-8 flex flex-col items-start justify-between gap-4 border-b border-white/5 pb-6 sm:mb-12 sm:flex-row sm:items-center sm:pb-8">
                  <div className="flex items-center gap-4">
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-gold-400/20 bg-gold-400/5 text-gold-400 shadow-glow">
-                      <Radio className="h-5 w-5 animate-pulse" />
+                      <Radio className="h-5 w-5 " />
                     </div>
                     <div>
                        <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-white sm:text-3xl">{dict.formTitle}</h3>
@@ -325,10 +316,6 @@ export default function ContactSection({ dict, lang, preview }: { dict: any; lan
           {/* Right Column: Contact Panel & Sidebar */}
           <div className="flex flex-col h-full gap-6 lg:col-span-4 lg:gap-8">
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
              className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(135deg,rgba(15,22,21,0.6),rgba(9,14,13,0.8))] p-6 sm:rounded-[3rem] sm:p-8 lg:p-10"
            >
                <p className="mb-6 text-[9px] font-bold uppercase tracking-[0.28em] text-gold-400/60 sm:mb-8 sm:text-[10px] sm:tracking-[0.5em]">{dict.contactInfo}</p>
@@ -364,10 +351,6 @@ export default function ContactSection({ dict, lang, preview }: { dict: any; lan
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
               className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-forest-900/20 p-6 shadow-premium sm:rounded-[2.5rem] sm:p-8 lg:p-10"
             >
                <div className="mb-8 flex items-center justify-between">

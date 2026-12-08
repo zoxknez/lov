@@ -78,7 +78,6 @@ export default function HuntAreaSection({ dict }: { dict: any }) {
 
   return (
     <section id="territory" className="territory-contours relative overflow-hidden bg-transparent py-16 font-sans sm:py-20 md:py-32">
-      <div className="pointer-events-none absolute inset-0 bg-forest-950/10 backdrop-blur-[1px]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mb-10 text-center md:mb-16">
@@ -89,9 +88,7 @@ export default function HuntAreaSection({ dict }: { dict: any }) {
             <TextReveal delay={0.1}>{dict.title}</TextReveal>
           </h2>
           <motion.div
-            initial={{ width: 0, opacity: 0 }}
-            whileInView={{ width: 120, opacity: 1 }}
-            transition={{ duration: 1.2, delay: 0.4 }}
+            style={{ width: 120 }}
             className="mx-auto mt-6 flex items-center gap-3"
           >
             <div className="h-px w-full bg-gradient-to-r from-transparent via-gold-400/50 to-transparent" />
@@ -229,10 +226,6 @@ export default function HuntAreaSection({ dict }: { dict: any }) {
             return (
               <motion.div
                 key={principle.label}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.7 }}
                 className="group flex items-start gap-4 rounded-2xl border border-white/5 bg-forest-900/15 p-5 shadow-premium transition-all hover:bg-gold-500/5 hover:border-gold-500/30 sm:items-center sm:gap-5 lg:p-6"
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold-400/5 text-gold-400 shadow-glow transition-transform group-hover:scale-110">

@@ -642,3 +642,25 @@ html[lang=ru] .editorial-hero h1 { font-size: clamp(2.8rem,6.6vw,7.15rem); }
   html { scroll-behavior: auto !important; }
   *,*::before,*::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
+
+/* These cards keep their painted backgrounds without compositing the page behind them. */
+.editorial-body [class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.field-media-slot { scroll-margin-block-start: .5rem; }
+.field-media-placeholder {
+  min-height: 28rem;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: .65rem;
+  padding: clamp(2rem,7vw,5rem) 1.5rem;
+  text-align: center;
+  color: #e6decb;
+}
+.field-media-placeholder h2 {
+  font: 500 clamp(2rem,5vw,4rem)/1.1 Georgia,serif;
+  color: var(--field-ink);
+}

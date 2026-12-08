@@ -174,8 +174,6 @@ export default function GameAnimalsSection({ dict }: { dict: any }) {
 
   return (
     <section id="species" className="relative overflow-hidden bg-transparent py-16 font-sans sm:py-20 md:py-32">
-      <div className="pointer-events-none absolute inset-0 bg-forest-950/10 backdrop-blur-[1px]" />
-      <div className="pointer-events-none absolute left-1/4 top-1/2 h-[600px] w-[600px] -translate-y-1/2 rounded-full bg-gold-400/3 blur-[140px]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mb-10 text-center sm:mb-12">
@@ -186,9 +184,7 @@ export default function GameAnimalsSection({ dict }: { dict: any }) {
             <TextReveal delay={0.1}>{dict.title}</TextReveal>
           </h2>
           <motion.div
-            initial={{ width: 0, opacity: 0 }}
-            whileInView={{ width: 120, opacity: 1 }}
-            transition={{ duration: 1.2, delay: 0.4 }}
+            style={{ width: 120 }}
             className="mx-auto mt-6 flex items-center gap-3"
           >
             <div className="h-px w-full bg-gradient-to-r from-transparent via-gold-400/50 to-transparent" />
@@ -402,10 +398,6 @@ export default function GameAnimalsSection({ dict }: { dict: any }) {
         </AnimatePresence>
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
           className="relative mt-8 overflow-hidden rounded-[1.8rem] border border-gold-500/10 bg-forest-900/30 p-5 text-center shadow-premium backdrop-blur-xl sm:mt-10 sm:p-10 md:rounded-[2rem]"
         >
           <div className="absolute inset-0 bg-gradient-to-r from-gold-500/5 via-transparent to-forest-600/5" />

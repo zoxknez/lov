@@ -4,8 +4,7 @@ import HeroSection from '@/components/hero-section';
 import StorySection from '@/components/story-section';
 import HuntAreaSection from '@/components/hunt-area-section';
 import GameAnimalsSection from '@/components/game-animals-section';
-import AccommodationSection from '@/components/accommodation-section';
-import GallerySection from '@/components/gallery-section';
+import DeferredFieldMedia from '@/components/deferred-field-media';
 import ContactSection from '@/components/contact-section';
 import { getAbsoluteBlobAssetUrl } from '@/lib/blob-asset';
 import { getDictionary } from '@/lib/dictionaries';
@@ -68,8 +67,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <StorySection dict={dict.story} />
           <HuntAreaSection dict={dict.territory} />
           <GameAnimalsSection dict={dict.species} />
-          <AccommodationSection dict={dict.stay} />
-          <GallerySection dict={dict.gallery} />
+          <DeferredFieldMedia id="stay" dict={dict.stay} lang={lang} />
+          <DeferredFieldMedia id="gallery" dict={dict.gallery} lang={lang} />
           <ContactSection dict={dict.contact} lang={lang} preview={process.env.VERCEL_ENV === "preview"} />
           <Footer dict={dict.footer} />
         </div>

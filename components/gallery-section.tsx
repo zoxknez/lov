@@ -369,9 +369,7 @@ export default function GallerySection({ dict }: { dict: any }) {
   };
 
   return (
-    <section id="gallery" className={`gallery-lighttable relative overflow-hidden bg-transparent py-16 font-sans sm:py-20 md:py-32 ${lightboxIndex !== null ? 'z-[10000]' : 'z-10'}`}>
-      <div className="pointer-events-none absolute inset-0 bg-forest-950/10 backdrop-blur-[1px]" />
-      <div className="pointer-events-none absolute -left-32 top-0 h-[500px] w-[500px] rounded-full bg-gold-600/4 blur-[140px]" />
+    <div className={`gallery-lighttable relative overflow-hidden bg-transparent py-16 font-sans sm:py-20 md:py-32 ${lightboxIndex !== null ? 'z-[10000]' : 'z-10'}`}>
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,white_1px,transparent_1px)] bg-[size:40px_40px] opacity-[0.02]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
@@ -381,9 +379,7 @@ export default function GallerySection({ dict }: { dict: any }) {
             <TextReveal delay={0.1}>{dict.title}</TextReveal>
           </h2>
           <motion.div
-            initial={{ width: 0, opacity: 0 }}
-            whileInView={{ width: 140, opacity: 1 }}
-            transition={{ duration: 1.2, delay: 0.35 }}
+            style={{ width: 140 }}
             className="mt-8 flex items-center gap-4"
           >
             <div className="h-px w-full bg-gradient-to-r from-transparent via-gold-400/40 to-transparent" />
@@ -510,31 +506,16 @@ export default function GallerySection({ dict }: { dict: any }) {
                 type="button"
                 data-cursor="gallery"
                 aria-label={`Open ${asset.label}`}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.06, duration: 0.55 }}
                 onClick={() => openLightbox(index)}
                 className={`gallery-item group relative overflow-hidden rounded-[1.8rem] border border-white/10 shadow-premium transition-all duration-500 hover:-translate-y-2 hover:border-gold-400/35 sm:rounded-[2.2rem] ${gridClass}`}
               >
                 {isVideoAsset(asset) ? (
-                  <video
-                    muted
-                    loop
-                    playsInline
-                    autoPlay
-                    preload="metadata"
-                    poster={buildPosterSrc(asset)}
-                    className="h-full w-full object-cover transition-transform duration-[5000ms] group-hover:scale-110"
-                  >
-                    <source src={buildVideoSrc(asset)} type="video/mp4" />
-                  </video>
+                  <Image src={buildPosterSrc(asset)} alt={asset.alt} fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 38vw" className="object-cover" />
                 ) : (
                   <Image
                     src={buildImageSrc(asset)}
                     alt={asset.alt}
                     fill
-                    priority={index === 0}
                     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 38vw"
                     className="object-cover transition-transform duration-[5000ms] group-hover:scale-110"
                   />
@@ -607,9 +588,7 @@ export default function GallerySection({ dict }: { dict: any }) {
                 }`}
               >
                 {isVideoAsset(asset) ? (
-                  <video muted playsInline preload="metadata" poster={buildPosterSrc(asset)} className="h-full w-full object-cover">
-                    <source src={buildVideoSrc(asset)} type="video/mp4" />
-                  </video>
+                  <Image src={buildPosterSrc(asset)} alt={asset.alt} fill sizes="192px" className="object-cover" />
                 ) : (
                   <Image src={buildImageSrc(asset)} alt={asset.alt} fill sizes="192px" className="object-cover" />
                 )}
@@ -817,9 +796,7 @@ export default function GallerySection({ dict }: { dict: any }) {
                             }`}
                           >
                             {isVideoAsset(asset) ? (
-                              <video muted playsInline preload="metadata" poster={buildPosterSrc(asset)} className="h-full w-full object-cover">
-                                <source src={buildVideoSrc(asset)} type="video/mp4" />
-                              </video>
+                              <Image src={buildPosterSrc(asset)} alt={asset.alt} fill sizes="240px" className="object-cover" />
                             ) : (
                               <Image src={buildImageSrc(asset)} alt={asset.alt} fill sizes="240px" className="object-cover" />
                             )}
@@ -859,6 +836,6 @@ export default function GallerySection({ dict }: { dict: any }) {
           </motion.div>
         )}
       </AnimatePresence>
-    </section>
+    </div>
   );
 }

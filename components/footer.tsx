@@ -17,17 +17,12 @@ export default function Footer({ dict }: { dict: any }) {
     const handleScroll = () => setShowTop(window.scrollY > 800);
     window.addEventListener('scroll', handleScroll, { passive: true });
     
-    // Ticking NZ Time
-    const interval = setInterval(() => {
-      const options: Intl.DateTimeFormatOptions = {
-        timeZone: 'Pacific/Auckland',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false
-      };
-      setNzTime(new Intl.DateTimeFormat('en-GB', options).format(new Date()));
-    }, 1000);
+    const formatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Pacific/Auckland', hour: '2-digit', minute: '2-digit', hour12: false,
+    });
+    const updateTime = () => setNzTime(formatter.format(new Date()));
+    updateTime();
+    const interval = setInterval(updateTime, 30000);
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
@@ -41,25 +36,6 @@ export default function Footer({ dict }: { dict: any }) {
     <footer className="relative overflow-hidden bg-transparent pb-14 pt-16 font-sans sm:pt-20 md:pb-20 md:pt-40">
       {/* Immersive Foundation Decor */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60" />
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-600/5 blur-[120px]" />
-
-      {/* Topographic Background Decor */}
-      <div className="absolute inset-0 opacity-[0.05] pointer-events-none">
-        <svg width="100%" height="100%" viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-          <motion.path 
-            initial={{ d: "M0,200 Q250,150 500,200 T1000,200 V400 H0 Z" }}
-            animate={{ d: ["M0,200 Q250,150 500,200 T1000,200 V400 H0 Z", "M0,200 Q250,250 500,200 T1000,200 V400 H0 Z", "M0,200 Q250,150 500,200 T1000,200 V400 H0 Z"] }}
-            transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-            fill="rgba(255,255,255,0.05)" 
-          />
-          <motion.path 
-            initial={{ d: "M0,100 C200,50 400,150 600,100 S1000,150 1000,100" }}
-            animate={{ d: ["M0,100 C200,50 400,150 600,100 S1000,150 1000,100", "M0,100 C200,150 400,50 600,100 S1000,50 1000,100", "M0,100 C200,50 400,150 600,100 S1000,150 1000,100"] }}
-            transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-            stroke="gold" strokeWidth="0.5" fill="none" opacity="0.1" 
-          />
-        </svg>
-      </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid gap-10 border-b border-white/5 pb-14 md:pb-28 lg:grid-cols-12 lg:gap-20">
@@ -195,7 +171,7 @@ export default function Footer({ dict }: { dict: any }) {
                 {dict.secureProtocol}
               </span>
               <div className="relative flex h-2 w-2 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                <span className="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.8)]"></span>
               </div>
             </div>

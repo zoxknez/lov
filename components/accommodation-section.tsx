@@ -381,13 +381,10 @@ export default function AccommodationSection({ dict }: { dict: any }) {
   };
 
   return (
-    <section id="stay" className={`relative overflow-hidden bg-transparent py-16 font-sans sm:py-20 md:py-32 ${viewer !== null ? 'z-[10000]' : 'z-10'}`}>
+    <div className={`relative overflow-hidden bg-transparent py-16 font-sans sm:py-20 md:py-32 ${viewer !== null ? 'z-[10000]' : 'z-10'}`}>
       {/* Immersive Background Decor */}
-      <div className="pointer-events-none absolute inset-0 bg-black/40 backdrop-blur-[2px]" />
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[800px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-600/5 blur-[160px]" />
       
       {/* Subtle Grid Pattern Overlay */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
         {/* -- Cinematic Header -- */}
@@ -399,9 +396,7 @@ export default function AccommodationSection({ dict }: { dict: any }) {
             <TextReveal delay={0.1}>{dict.title}</TextReveal>
           </h2>
           <motion.div
-            initial={{ width: 0, opacity: 0 }}
-            whileInView={{ width: 140, opacity: 1 }}
-            transition={{ duration: 1.5, delay: 0.4 }}
+            style={{ width: 140 }}
             className="mx-auto mt-8 flex items-center gap-4"
           >
             <div className="h-px w-full bg-gradient-to-r from-transparent via-gold-400/40 to-transparent" />
@@ -499,21 +494,19 @@ export default function AccommodationSection({ dict }: { dict: any }) {
 
                 {/* Secondary Archive Media */}
                 {hasVideos ? (
-                  <div
+                  <button
+                    type="button"
+                    aria-label={lodge.videos[0].alt}
                     onClick={() => setViewer({ kind: 'video', index: 0 })}
                     className="group relative flex-1 min-h-[220px] cursor-pointer overflow-hidden rounded-[2rem] border border-white/10 bg-black/40 shadow-premium sm:min-h-[240px] sm:rounded-[2.5rem]"
                   >
-                    <video
-                      muted
-                      loop
-                      playsInline
-                      autoPlay
-                      preload="metadata"
-                      poster={getBlobAssetUrl(lodge.videos[0].poster)}
-                      className="h-full w-full object-cover opacity-70 contrast-[1.05] transition-transform duration-1000 group-hover:scale-110"
-                    >
-                      <source src={getBlobAssetUrl(lodge.videos[0].src)} type="video/mp4" />
-                    </video>
+                    <Image
+                      src={getBlobAssetUrl(lodge.videos[0].poster)}
+                      alt=""
+                      fill
+                      sizes="(max-width: 1023px) 100vw, 33vw"
+                      className="object-cover opacity-70"
+                    />
                     <div className="absolute inset-0 bg-gradient-to-br from-black/95 via-black/25 to-transparent" />
                     <div className="absolute left-4 top-4 rounded-full border border-gold-400/20 bg-black/50 px-3 py-1.5 text-[8px] font-black uppercase tracking-[0.18em] text-gold-300 sm:left-6 sm:top-6 sm:px-4 sm:py-2 sm:text-[9px] sm:tracking-[0.3em]">
                       Motion Archive
@@ -538,7 +531,7 @@ export default function AccommodationSection({ dict }: { dict: any }) {
                         </span>
                       </div>
                     </div>
-                  </div>
+                  </button>
                 ) : (
                   <div 
                     onClick={() => setViewer({ kind: 'photo', index: 1 % lodge.gallery.length })}
@@ -569,13 +562,13 @@ export default function AccommodationSection({ dict }: { dict: any }) {
                          <span className="text-[8px] font-bold text-gold-400/40 uppercase tracking-[0.2em] ml-7">{dict.encryptionLevel}</span>
                       </div>
                       <div className="flex flex-col items-end">
-                         <div className="h-2 w-2 rounded-full bg-green-500 shadow-glow animate-pulse" />
+                         <div className="h-2 w-2 rounded-full bg-green-500 shadow-glow " />
                          <span className="text-[9px] font-black uppercase text-green-500/60 tracking-widest mt-1">{dict.operationalStatus}</span>
                       </div>
                    </div>
                    
                    <div className="mt-6 flex items-center justify-center gap-5 sm:mt-8 sm:gap-6">
-                      <Compass className="h-10 w-10 text-white/5 animate-spin-slow" />
+                      <Compass className="h-10 w-10 text-white/5 " />
                       <div className="h-1.5 w-1.5 rounded-full bg-gold-400/20" />
                       <Locate className="h-10 w-10 text-white/5" />
                    </div>
@@ -620,7 +613,7 @@ export default function AccommodationSection({ dict }: { dict: any }) {
                    {hasVideos && (
                      <div className="mb-6 flex flex-col items-start justify-between gap-3 rounded-2xl border border-emerald-400/15 bg-emerald-400/5 px-4 py-4 sm:flex-row sm:items-center sm:px-5">
                         <div className="flex items-center gap-3">
-                           <div className="h-2 w-2 animate-pulse rounded-full bg-emerald-300" />
+                           <div className="h-2 w-2 rounded-full bg-emerald-300" />
                            <span className="text-[8px] font-black uppercase tracking-[0.18em] text-emerald-300 sm:text-[9px] sm:tracking-[0.3em]">{dict.motionLogReady}</span>
                         </div>
                         <button
@@ -658,10 +651,6 @@ export default function AccommodationSection({ dict }: { dict: any }) {
 
         {/* -- Perfect Polish: Field Philosophy Footer -- */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.2 }}
           className="relative mt-12 overflow-hidden rounded-[2.2rem] border border-gold-500/10 bg-forest-950/40 p-7 text-center backdrop-blur-3xl sm:rounded-[4rem] sm:p-14"
         >
           {/* Topographic Background Decor */}
@@ -916,6 +905,6 @@ export default function AccommodationSection({ dict }: { dict: any }) {
           </motion.div>
         )}
       </AnimatePresence>
-    </section>
+    </div>
   );
 }
