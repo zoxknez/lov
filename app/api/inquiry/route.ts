@@ -66,6 +66,9 @@ const SUBJECT_LABELS: Record<string, string> = {
 };
 
 export async function POST(request: Request) {
+  if (process.env.VERCEL_ENV === "preview") {
+    return NextResponse.json({ ok: false, error: "Preview does not send enquiries." }, { status: 403 });
+  }
   const ip = getClientIp(request);
   const rate = checkRateLimit(`inquiry:${ip}`, 6, 10 * 60 * 1000);
 

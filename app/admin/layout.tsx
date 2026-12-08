@@ -1,7 +1,4 @@
-import { Inter } from 'next/font/google';
 import '@/app/globals.css';
-
-const inter = Inter({ subsets: ['latin'] });
 
 export const metadata = {
   title: 'Admin - Kaimanawa Trophy Safaris',
@@ -14,7 +11,7 @@ export default function AdminLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${inter.className} bg-black text-white`}>
+      <body className="bg-black font-sans text-white">
         {children}
       </body>
     </html>

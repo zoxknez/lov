@@ -18,7 +18,7 @@ interface FormData {
 
 const MAX_MESSAGE = 800;
 
-export default function ContactSection({ dict }: { dict: any }) {
+export default function ContactSection({ dict, lang, preview }: { dict: any; lang: string; preview: boolean }) {
   const [formData, setFormData] = useState<FormData>({
     fullName: '',
     email: '',
@@ -31,7 +31,7 @@ export default function ContactSection({ dict }: { dict: any }) {
   const [turnstileKey, setTurnstileKey] = useState(0);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [submitMessage, setSubmitMessage] = useState('');
-  const turnstileEnabled = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
+  const turnstileEnabled = !preview && Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
 
   const handleInputChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = event.target;
@@ -40,6 +40,11 @@ export default function ContactSection({ dict }: { dict: any }) {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (preview) {
+      setSubmitStatus('success');
+      setSubmitMessage(lang === 'ru' ? 'Проверка формы завершена. Сообщение не отправлено.' : 'Form checked. No message was sent from this demo.');
+      return;
+    }
     setSubmitStatus('loading');
     setSubmitMessage('');
 
@@ -252,7 +257,7 @@ export default function ContactSection({ dict }: { dict: any }) {
                     <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent group-hover:animate-shimmer" />
                     <div className="flex items-center justify-center gap-5">
                       <Send className={`h-4 w-4 ${submitStatus === 'loading' ? 'animate-spin' : 'transition-transform group-hover:-translate-y-1 group-hover:translate-x-1'}`} />
-                      <span>{submitStatus === 'loading' ? dict.submitting : dict.submitBtn}</span>
+                      <span>{preview ? (lang === "ru" ? "Проверить форму (демо)" : "Test form (demo)") : submitStatus === 'loading' ? dict.submitting : dict.submitBtn}</span>
                     </div>
                   </MagneticButton>
                 </div>

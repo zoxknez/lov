@@ -7,10 +7,8 @@ import GameAnimalsSection from '@/components/game-animals-section';
 import AccommodationSection from '@/components/accommodation-section';
 import GallerySection from '@/components/gallery-section';
 import ContactSection from '@/components/contact-section';
-import GlobalBackground from '@/components/global-background';
 import { getAbsoluteBlobAssetUrl } from '@/lib/blob-asset';
 import { getDictionary } from '@/lib/dictionaries';
-import { Locale } from '@/i18n.config';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '');
 
@@ -55,7 +53,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     offers: {
       '@type': 'Offer',
       priceCurrency: 'NZD',
-      availability: 'https://schema.org/InStock',
       ...(siteUrl ? { url: siteUrl } : {}),
     },
   };
@@ -66,15 +63,14 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }} />
       <Header dict={dict.header} lang={lang} />
       <main id="top" className="relative z-10 bg-black">
-        <HeroSection dict={dict.hero} />
-        <div className="relative isolate overflow-hidden">
-          <GlobalBackground />
+        <HeroSection lang={lang} />
+        <div className="editorial-body relative isolate overflow-hidden">
           <StorySection dict={dict.story} />
           <HuntAreaSection dict={dict.territory} />
           <GameAnimalsSection dict={dict.species} />
           <AccommodationSection dict={dict.stay} />
           <GallerySection dict={dict.gallery} />
-          <ContactSection dict={dict.contact} />
+          <ContactSection dict={dict.contact} lang={lang} preview={process.env.VERCEL_ENV === "preview"} />
           <Footer dict={dict.footer} />
         </div>
       </main>

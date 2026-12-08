@@ -39,12 +39,9 @@ export function middleware(request: NextRequest) {
 
     // e.g. incoming request is /products
     // The new URL is now /en/products
-    return NextResponse.redirect(
-      new URL(
-        `/${locale}${pathname.startsWith('/') ? '' : '/'}${pathname}`,
-        request.url
-      )
-    );
+    const target = request.nextUrl.clone();
+    target.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
+    return NextResponse.redirect(target);
   }
 
   return NextResponse.next();
